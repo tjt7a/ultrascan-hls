@@ -1,0 +1,6 @@
+build/
+__pycache__/
+# left in the working directory by v++
+.ipcache/
+.Xil/
+*.log

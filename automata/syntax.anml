@@ -1,0 +1,40 @@
+<anml version="1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<!-- Exercises the generator's ANML handling against VASim: every start type,
+     the symbol-set notations, fan-in, a self loop, and two report states that
+     fire on the same symbol. Not a meaningful pattern.
+     Test it on input without newlines: VASim restarts start-of-data states
+     after each newline and this kernel does not (see README, Limits). -->
+<automata-network id="syntax">
+<state-transition-element id="sod" symbol-set="[\x00-\xff]" start="start-of-data">
+	<activate-on-match element="second"/>
+	<report-on-match reportcode="first_symbol"/>
+</state-transition-element>
+<state-transition-element id="second" symbol-set="*" start="none">
+	<report-on-match reportcode="second_symbol"/>
+</state-transition-element>
+<state-transition-element id="lower" symbol-set="[a-z]" start="all-input">
+	<activate-on-match element="digit"/>
+	<activate-on-match element="notspace"/>
+</state-transition-element>
+<state-transition-element id="digit" symbol-set="[0-9]" start="none">
+	<activate-on-match element="digit"/>
+	<activate-on-match element="ws"/>
+	<report-on-match reportcode="lower_then_digits"/>
+</state-transition-element>
+<state-transition-element id="ws" symbol-set="[\x20\x09\x0a\x0d]" start="none">
+	<report-on-match reportcode="then_space"/>
+</state-transition-element>
+<state-transition-element id="notspace" symbol-set="[^\x20\x0a]" start="none">
+	<activate-on-match element="pair"/>
+</state-transition-element>
+<state-transition-element id="upper" symbol-set="[A-Z_]" start="all-input">
+	<activate-on-match element="pair"/>
+</state-transition-element>
+<state-transition-element id="pair" symbol-set="[e\x74\x30-\x35]" start="none">
+	<report-on-match reportcode="pair"/>
+</state-transition-element>
+<state-transition-element id="single" symbol-set="\x2e" start="all-input">
+	<report-on-match reportcode="dot"/>
+</state-transition-element>
+</automata-network>
+</anml>
